@@ -405,21 +405,34 @@
   /* ---------- about ---------- */
   .proof h2{color:var(--white);}
   .proof-intro{color:var(--muted);max-width:34rem;}
-  .stat-row{
-    display:flex;flex-wrap:wrap;
-    gap:1rem clamp(1rem,4.6vw,2.5rem);
-    margin-block:2rem 1rem;
+  .reel-list{list-style:none;margin:2rem 0 1.25rem;padding:0;}
+  .reel{
+    display:grid;grid-template-columns:7.5rem 1fr;gap:1rem;align-items:center;
+    padding-block:1.1rem;border-top:1px solid var(--ink-line);
+    color:var(--cream);text-decoration:none;touch-action:manipulation;
   }
-  .stat{display:flex;flex-direction:column;}
-  .stat-num{
-    font-family:'Fraunces',serif;
-    font-weight:700;
-    font-size:clamp(1.8rem,8.4vw,3rem);
-    color:var(--white);
-    line-height:1;
+  .reel-list li:last-child .reel{border-bottom:1px solid var(--ink-line);}
+  .reel-num{
+    display:block;font-family:'Fraunces',serif;font-weight:700;
+    font-size:2.4rem;line-height:1;color:var(--white);
   }
-  .stat-label{margin-top:.4rem;font-size:.9rem;color:var(--muted);}
-  .proof-total{color:var(--muted);font-size:.95rem;margin:0 0 1.75rem;}
+  .reel-views{display:block;margin-top:.3rem;font-size:.9rem;color:var(--muted);}
+  .reel-caption{display:block;}
+  .reel-watch{
+    display:inline-flex;align-items:center;gap:.45rem;margin-top:.4rem;
+    color:var(--gold-bright);font-weight:600;font-size:.95rem;text-decoration:underline;
+  }
+  @media (hover:hover){.reel:hover .reel-num{color:var(--gold-bright);}}
+  @media (min-width:820px){
+    .reel-list{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5rem;margin-block:2.5rem 1.5rem;}
+    .reel{grid-template-columns:1fr;gap:1rem;padding-block:1.5rem 0;}
+    .reel-list li:last-child .reel{border-bottom:0;}
+    .reel-num{font-size:4rem;}
+  }
+  .proof-total{color:var(--muted);font-size:.95rem;margin:0;}
+  .proof-offer{margin-block:2.5rem 3rem;}
+  .proof-offer h3{font-size:1.5rem;color:var(--white);margin-bottom:.5rem;}
+  .proof-offer p{color:var(--muted);max-width:34rem;margin:0;}
   .follow{display:grid;gap:1.25rem 3.5rem;justify-content:start;}
   @media (min-width:640px){
     .follow{grid-template-columns:auto auto;}
@@ -480,16 +493,18 @@
   }
   .review figcaption{margin-top:1rem;font-size:.92rem;color:var(--muted);}
   .review figcaption strong{display:block;color:var(--white);font-weight:600;}
-  .review-trio{
+  .review-watch{
+    display:inline-flex;align-items:center;gap:.45rem;min-height:44px;margin-top:.5rem;
+    color:var(--gold-bright);font-weight:600;font-size:.95rem;text-decoration:underline;
+  }
+  .review-grid{
     display:grid;gap:2.25rem;
     margin-top:2.75rem;padding-top:2.5rem;
     border-top:1px solid var(--ink-line);
   }
-  .review-trio blockquote p{max-width:34rem;}
-  @media (min-width:960px){
-    .review-trio{grid-template-columns:repeat(3,1fr);gap:3rem;}
-    .review-trio .review{display:flex;flex-direction:column;}
-    .review-trio figcaption{margin-top:auto;padding-top:1rem;}
+  .review-grid blockquote p{max-width:34rem;}
+  @media (min-width:760px){
+    .review-grid{grid-template-columns:repeat(2,1fr);gap:2.75rem 3.5rem;}
   }
   .reviews-link{
     display:inline-flex;align-items:center;min-height:44px;margin-top:2rem;
@@ -738,11 +753,18 @@
       <p class="reviews-rating"><span class="stars" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#ic-star"/></svg><svg class="icon" aria-hidden="true" focusable="false"><use href="#ic-star"/></svg><svg class="icon" aria-hidden="true" focusable="false"><use href="#ic-star"/></svg><svg class="icon" aria-hidden="true" focusable="false"><use href="#ic-star"/></svg><svg class="icon" aria-hidden="true" focusable="false"><use href="#ic-star"/></svg></span>5.0 on Google from 8 reviews</p>
       <figure class="review review--featured">
         <blockquote>
-          <p>“Ryan helped us update our website with all the new links and apps. He gave us a fresh look and functional site, and was patient with all our questions and change requests. Would recommend for your project.”</p>
+          <p>“Our ‘Unsolicited Advice’ reel with him reached thousands of local riders and got more shares than anything else we’d posted. … He was easy to work with and genuinely invested in helping local businesses grow.”</p>
         </blockquote>
-        <figcaption><strong>Sue Calhoun</strong><span>Romano’s Pizzeria, Littleton</span></figcaption>
+        <figcaption><strong>Maura Saunders</strong><span>Pedal Bike Shop, Littleton</span></figcaption>
+        <a class="review-watch" href="https://www.instagram.com/reel/DeSjmRRpCXk/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true" focusable="false"><use href="#ic-instagram"/></svg>Watch the Pedal reel</a>
       </figure>
-      <div class="review-trio">
+      <div class="review-grid">
+        <figure class="review">
+          <blockquote>
+            <p>“Ryan helped us update our website with all the new links and apps. He gave us a fresh look and functional site, and was patient with all our questions and change requests. Would recommend for your project.”</p>
+          </blockquote>
+          <figcaption><strong>Sue Calhoun</strong><span>Romano’s Pizzeria, Littleton</span></figcaption>
+        </figure>
         <figure class="review">
           <blockquote>
             <p>“He’s responsive, easy to communicate with, and genuinely invested in helping our business grow. Rather than applying a one-size-fits-all marketing strategy, he collaborates with us to create content that feels authentic to who we are.”</p>
@@ -829,23 +851,36 @@
 
   <section class="proof section" aria-labelledby="proof-heading">
     <div class="wrap">
-      <h2 id="proof-heading">Recent reels, real reach</h2>
-      <p class="proof-intro">Before I manage your social media, I run my own. Here's what my last three reels on Instagram and Facebook did:</p>
-      <div class="stat-row">
-        <div class="stat">
-          <span class="stat-num">360K</span>
-          <span class="stat-label">views</span>
-        </div>
-        <div class="stat">
-          <span class="stat-num">197K</span>
-          <span class="stat-label">views</span>
-        </div>
-        <div class="stat">
-          <span class="stat-num">113K</span>
-          <span class="stat-label">views</span>
+      <h2 id="proof-heading">Unsolicited advice, real reach</h2>
+      <p class="proof-intro">Before I manage your social media, I run my own. Unsolicited Advice is my series of mountain bike reels. Nobody asked for it, and people keep watching.</p>
+      <ul class="reel-list">
+        <li>
+          <a class="reel" href="https://www.instagram.com/reel/DccC4nzJ-YX/" target="_blank" rel="noopener">
+            <span><span class="reel-num">370K</span> <span class="reel-views">views</span></span>
+            <span><span class="reel-caption">“Hopefully that helps…”</span> <span class="reel-watch"><svg class="icon" aria-hidden="true" focusable="false"><use href="#ic-instagram"/></svg>Watch the reel</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="reel" href="https://www.instagram.com/reel/DdHvfJUpe_n/" target="_blank" rel="noopener">
+            <span><span class="reel-num">197K</span> <span class="reel-views">views</span></span>
+            <span><span class="reel-caption">“Probably should’ve asked if they mountain bike first”</span> <span class="reel-watch"><svg class="icon" aria-hidden="true" focusable="false"><use href="#ic-instagram"/></svg>Watch the reel</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="reel" href="https://www.instagram.com/reel/DcyljmOx319/" target="_blank" rel="noopener">
+            <span><span class="reel-num">130K</span> <span class="reel-views">views</span></span>
+            <span><span class="reel-caption">“I think my man was a little confused…”</span> <span class="reel-watch"><svg class="icon" aria-hidden="true" focusable="false"><use href="#ic-instagram"/></svg>Watch the reel</span></span>
+          </a>
+        </li>
+      </ul>
+      <p class="proof-total">Part of 1.3M+ views across every channel I run.</p>
+      <div class="proof-offer">
+        <h3>Want reels like this for your business?</h3>
+        <p>Yours won't be about mountain bikes. We'll find what's fun and a little weird about your business, then film that.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ00nOvaTXrVqr3J8BiQScUBtst_By-_MIKQ5OtrVecp04FsfmzRblQLVWBSA-LyIPkywF8qSa1N?gv=true" target="_blank" rel="noopener">Book a Free Strategy Call</a>
         </div>
       </div>
-      <p class="proof-total">Part of 1.2M+ views across every channel I run.</p>
       <div class="follow">
         <div class="follow-group">
           <p class="follow-label">Follow me</p>
