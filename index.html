@@ -407,10 +407,12 @@
   .proof-intro{color:var(--muted);max-width:34rem;}
   .reel-list{list-style:none;margin:2rem 0 1.25rem;padding:0;}
   .reel{
-    display:grid;grid-template-columns:7.5rem 1fr;gap:1rem;align-items:center;
-    padding-block:1.1rem;border-top:1px solid var(--ink-line);
+    display:grid;grid-template-columns:8.5rem 1fr;gap:1.25rem;align-items:center;
+    padding-block:1.25rem;border-top:1px solid var(--ink-line);
     color:var(--cream);text-decoration:none;touch-action:manipulation;
   }
+  .reel-cover{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:.5rem;background:var(--ink-soft);}
+  .reel-text{display:grid;gap:.75rem;}
   .reel-list li:last-child .reel{border-bottom:1px solid var(--ink-line);}
   .reel-num{
     display:block;font-family:'Fraunces',serif;font-weight:700;
@@ -425,7 +427,7 @@
   @media (hover:hover){.reel:hover .reel-num{color:var(--gold-bright);}}
   @media (min-width:820px){
     .reel-list{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5rem;margin-block:2.5rem 1.5rem;}
-    .reel{grid-template-columns:1fr;gap:1rem;padding-block:1.5rem 0;}
+    .reel{grid-template-columns:1fr;gap:1.5rem;padding-block:0;border-top:0;align-content:start;}
     .reel-list li:last-child .reel{border-bottom:0;}
     .reel-num{font-size:4rem;}
   }
@@ -433,7 +435,8 @@
   .reel--wide{border-bottom:1px solid var(--ink-line);margin-bottom:1.25rem;}
   @media (min-width:820px){
     .reel-also{margin-top:3rem;}
-    .reel--wide{grid-template-columns:auto 1fr;gap:2.5rem;padding-block:1.5rem;margin-bottom:1.5rem;}
+    .reel--wide{grid-template-columns:repeat(3,1fr);gap:2.5rem;align-items:center;border-bottom:0;margin-bottom:2.5rem;}
+    .reel--wide .reel-text{grid-column:span 2;}
   }
   .proof-total{color:var(--muted);font-size:.95rem;margin:0;max-width:34rem;}
   .proof-offer{margin-block:2.5rem 3rem;}
@@ -862,27 +865,31 @@
       <ul class="reel-list">
         <li>
           <a class="reel" href="https://www.instagram.com/reel/DccC4nzJ-YX/" target="_blank" rel="noopener">
-            <span><span class="reel-num">370K</span> <span class="reel-views">views</span></span>
-            <span><span class="reel-caption">“Hopefully that helps…”</span> <span class="reel-watch"><svg class="icon" aria-hidden="true" focusable="false"><use href="#ic-instagram"/></svg>Watch the reel</span></span>
+            <img class="reel-cover" src="/reel-drive-thru.webp" alt="Ryan in his car at a coffee drive-thru, giving mountain bike advice to a barista who looks unimpressed" width="720" height="960" loading="lazy" decoding="async">
+            <span class="reel-text"><span><span class="reel-num">370K</span> <span class="reel-views">views</span></span>
+            <span><span class="reel-caption">“Hopefully that helps…”</span> <span class="reel-watch"><svg class="icon" aria-hidden="true" focusable="false"><use href="#ic-instagram"/></svg>Watch the reel</span></span></span>
           </a>
         </li>
         <li>
           <a class="reel" href="https://www.instagram.com/reel/DdHvfJUpe_n/" target="_blank" rel="noopener">
-            <span><span class="reel-num">197K</span> <span class="reel-views">views</span></span>
-            <span><span class="reel-caption">“Probably should’ve asked if they mountain bike first”</span> <span class="reel-watch"><svg class="icon" aria-hidden="true" focusable="false"><use href="#ic-instagram"/></svg>Watch the reel</span></span>
+            <img class="reel-cover" src="/reel-road-crew.webp" alt="Ryan on his mountain bike talking to two road workers in safety vests in a parking lot" width="720" height="960" loading="lazy" decoding="async">
+            <span class="reel-text"><span><span class="reel-num">197K</span> <span class="reel-views">views</span></span>
+            <span><span class="reel-caption">“Probably should’ve asked if they mountain bike first”</span> <span class="reel-watch"><svg class="icon" aria-hidden="true" focusable="false"><use href="#ic-instagram"/></svg>Watch the reel</span></span></span>
           </a>
         </li>
         <li>
           <a class="reel" href="https://www.instagram.com/reel/DcyljmOx319/" target="_blank" rel="noopener">
-            <span><span class="reel-num">130K</span> <span class="reel-views">views</span></span>
-            <span><span class="reel-caption">“I think my man was a little confused…”</span> <span class="reel-watch"><svg class="icon" aria-hidden="true" focusable="false"><use href="#ic-instagram"/></svg>Watch the reel</span></span>
+            <img class="reel-cover" src="/reel-park-bench.webp" alt="Ryan standing in a park, explaining mountain biking to a man sitting on a bench" width="720" height="960" loading="lazy" decoding="async">
+            <span class="reel-text"><span><span class="reel-num">130K</span> <span class="reel-views">views</span></span>
+            <span><span class="reel-caption">“I think my man was a little confused…”</span> <span class="reel-watch"><svg class="icon" aria-hidden="true" focusable="false"><use href="#ic-instagram"/></svg>Watch the reel</span></span></span>
           </a>
         </li>
       </ul>
       <p class="reel-also">It works on snow, too:</p>
       <a class="reel reel--wide" href="https://www.facebook.com/reel/1275587901122853" target="_blank" rel="noopener">
-        <span><span class="reel-num">204K</span> <span class="reel-views">views</span></span>
-        <span><span class="reel-caption">“You’re going to fall. That’s not the problem. The problem is staying down.”</span> <span class="reel-watch"><svg class="icon" aria-hidden="true" focusable="false"><use href="#ic-facebook"/></svg>Watch the reel</span></span>
+        <img class="reel-cover" src="/reel-snowboard.webp" alt="Looking down at a snowboard carving a snowy run, with a red jacket and black glove in view" width="720" height="960" loading="lazy" decoding="async">
+        <span class="reel-text"><span><span class="reel-num">204K</span> <span class="reel-views">views</span></span>
+        <span><span class="reel-caption">“You’re going to fall. That’s not the problem. The problem is staying down.”</span> <span class="reel-watch"><svg class="icon" aria-hidden="true" focusable="false"><use href="#ic-facebook"/></svg>Watch the reel</span></span></span>
       </a>
       <p class="proof-total">Reel views are Instagram and Facebook combined, and part of 1.4M+ across every channel I run.</p>
       <div class="proof-offer">
